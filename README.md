@@ -23,7 +23,18 @@ python -m pip install numpy 'networkx>=3.3' pytest
 python -m pytest -q
 ```
 
-Run the Python examples below from the repository root. For the paper's figure examples, open [`notebook.ipynb`](notebook.ipynb) with Jupyter using the same Python environment. The packages above are sufficient to execute the example code and tests. The legacy `requirements.txt` also lists optional tools for the broader research environment.
+Run the Python examples below from the repository root. To open
+[`notebook.ipynb`](notebook.ipynb) for the paper's figure examples, install
+Jupyter in the active environment and launch it from the repository root:
+
+```sh
+python -m pip install jupyter
+jupyter notebook notebook.ipynb
+```
+
+The core dependencies above are sufficient for the Python examples and tests.
+The legacy `requirements.txt` includes additional tools for the broader
+research environment.
 
 ## Construct a sequence
 
