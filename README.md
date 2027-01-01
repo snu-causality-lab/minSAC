@@ -1,5 +1,7 @@
 # Sequential covariate adjustment
 
+Given a causal graph, an ordered sequence of treatments, and outcomes, minSAC constructs or checks the covariates to adjust for at each step.
+
 Python code accompanying *Complete Graphical Criterion for Sequential Covariate Adjustment in Causal Inference* (NeurIPS 2024), with corrections to the sequential criterion and construction.
 
 The implementation correction is tracked in [issue #4](https://github.com/snu-causality-lab/minSAC/issues/4).
@@ -10,14 +12,18 @@ The constructor finalizes each block before computing the next stage's candidate
 
 ## Install and test
 
-The core API requires Python 3.11 or later, NumPy, and NetworkX. From this repository:
+Use Python 3.11 or later. Clone the repository and run the tests in a virtual environment:
 
 ```sh
+git clone https://github.com/snu-causality-lab/minSAC.git
+cd minSAC
+python3 -m venv .venv
+. .venv/bin/activate
 python -m pip install numpy 'networkx>=3.3' pytest
 python -m pytest -q
 ```
 
-`requirements.txt` retains the broader environment used by the original notebooks, including optional R/Jupyter dependencies; it is not needed for the core API or tests.
+Run the Python examples below from the repository root. For the paper's figure examples, open [`notebook.ipynb`](notebook.ipynb) with Jupyter using the same Python environment. The packages above are sufficient to execute the example code and tests. The legacy `requirements.txt` also lists optional tools for the broader research environment.
 
 ## Construct a sequence
 
@@ -34,6 +40,8 @@ sequence = sac.minsac()
 assert sequence == (frozenset(), frozenset({'C'}))
 assert sac.criteria()
 ```
+
+The sets follow the treatment order. In this example, adjust for no covariates at `X1` and for `C` at `X2`.
 
 Use string vertex labels. For an ADMG, pass bidirected edges as `(left, right, unique_latent_name)` triples to `CausalDiagram`; directed and bidirected edges may coexist between the same vertices (bows). The directed graph must be acyclic. Do not mutate a graph after constructing `SAC`.
 
